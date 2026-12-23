@@ -1,0 +1,41 @@
+name: Website or example issue
+description: Report an error in the public example, text or layout using fictional data.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. Use invented figures only. Never attach a real payslip, financial document or personal identifier.
+  - type: input
+    id: section
+    attributes:
+      label: Affected page or section
+      placeholder: Sample review, worked example, navigation
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the browser and screen width for layout issues.
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: What did you see?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: Show the arithmetic with invented numbers if relevant.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy
+      options:
+        - label: I used only fictional examples and excluded personal data.
+          required: true

@@ -1,0 +1,43 @@
+name: Payslip Check problem
+description: Report a calculation, parsing, CLI or browser problem with a fictional example.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything in this issue is public. Use invented numbers. Do not post actual salaries,
+        tax records, names, identifiers, employer documents or copies of financial statements.
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Where did it happen?
+      options:
+        - Browser
+        - JavaScript module
+        - Command line
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Browser or Node.js version
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: How can we reproduce the problem?
+      description: Use a tiny, made-up input or the name of a built-in example.
+      placeholder: Select Balanced and change net pay by one paisa.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened instead?
+    validations:
+      required: true
+  - type: checkboxes
+    id: synthetic
+    attributes:
+      label: Privacy
+      options:
+        - label: All figures are made up and no personal data is included.
+          required: true

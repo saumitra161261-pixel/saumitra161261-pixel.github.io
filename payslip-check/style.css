@@ -1,0 +1,98 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #142f2c;
+  background: #f5f5ef;
+  line-height: 1.5;
+  font-size: 16px;
+  --green: #155b4a;
+  --edge: #d5dfd8;
+  --muted: #50635f;
+  --paper: #fffefa;
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, p, fieldset {margin: 0}
+main, .bar {width: min(100% - 44px, 1030px); margin: auto}
+header {background: #123d37; color: #fffefa}
+.bar, .brand, .scenarios, .row, .detail {display:flex; align-items:center}
+.bar {height: 68px; justify-content:space-between}
+.brand {font-size: 1.26rem; letter-spacing: -.045em; font-weight: 780; gap: 10px}
+.brand span {display: grid; place-items: center; width: 30px; height: 31px; background: #b8e5bf; color: #123d37; border-radius: 9px}
+.local {color: #daede5; font-size: .86rem}
+h1 {font: 500 clamp(2.2rem, 5vw, 3.6rem)/1.06 Georgia, serif; letter-spacing:-.045em; margin: 42px 0 12px}
+.intro, .note, .footnote, footer, .method p {color: var(--muted)}
+.intro {max-width: 680px; font-size: 1.04rem}
+button, input {color: inherit; font: inherit}
+button {background: transparent; border: 0; cursor: pointer; font-weight: 650; min-height:44px}
+button:focus-visible, input:focus-visible {outline: 3px solid #1675b0; outline-offset: 2px}
+.scenarios {gap: 6px; margin: 24px 0 20px; flex-wrap: wrap}
+.scenarios button {padding: 0 17px; border: 1px solid #c2cec6; border-radius: 9px; font-size: .88rem}
+button[aria-pressed=true] {background: var(--green); color: white; border-color: var(--green)}
+.workspace {display: grid; grid-template-columns: 1.04fr 1fr; gap: 24px; align-items: start}
+.entry, .result {border: 1px solid var(--edge); border-radius: 18px; background: var(--paper); padding: 24px 26px}
+.entry, .output {min-width: 0}
+h2 {font-size: 1.34rem; letter-spacing: -.03em; line-height: 1.25}
+.note, .footnote, footer {font-size: .85rem; margin-top: 6px}
+fieldset {min-width: 0; padding: 0; border: 0; border-top: 1px solid var(--edge); margin-top: 19px}
+legend, .kicker {font-size: .72rem; font-weight: 750; letter-spacing: .115em; text-transform: uppercase; color: var(--green)}
+legend {padding: 0 10px 0 0; margin-bottom: 7px}
+.row {gap: 6px; justify-content: space-between; min-height: 51px}
+label {font-size: .915rem; flex: 1; min-width: 0; overflow-wrap: anywhere}
+.amount {width: min(46%, 165px); position: relative}
+.amount::before {content: "₹"; position: absolute; left: 10px; top: 9px; color: var(--muted); pointer-events: none}
+input {font-variant-numeric: tabular-nums; width: 100%; min-width: 0; height: 43px; background: white; text-align: right; padding: 5px 10px 5px 25px; border-radius: 8px; border: 1px solid #b4c5bc}
+input[aria-invalid=true] {background: #fff4e5; border-color: #a6441c}
+.remove, .spacer {width: 40px; padding: 0; flex: none}
+.remove {font-size: 1.3rem; color: var(--muted); border-radius: 6px}
+.remove:hover {background: #fbe9de; color: #923812}
+.add {font-size: .87rem; padding: 0 5px; color: var(--green)}
+.add:hover {text-decoration: underline}
+.issue {font-size: .82rem; margin-bottom: 8px; color: #903e12}
+.output {position: sticky; top: 16px}
+.result {background: #e4f2e9; border-color: #c4ddcf; --accent: #14543d}
+[data-status=mismatch] {background: #fbecdd; border-color: #ead1b9; --accent: #923512}
+[data-status=incomplete], [data-status=invalid] {background: #f7efd1; border-color: #e0d2a7; --accent: #6c5209}
+.kicker, #status {color: var(--accent)}
+#status {margin: 7px 0 9px; font-size: clamp(1.5rem, 2.75vw, 2rem)}
+#summary {font-size: .96rem}
+.receipt {background: var(--paper); margin: 19px 0 12px; padding: 0 20px; border-radius: 12px; box-shadow: 0 2px 3px #153a2810}
+.group {padding: 16px 0}
+.group + .group {border-top: 1px dashed #bac8bf}
+h3 {font-size: 1.02rem; letter-spacing: -.02em}
+.detail {font-size: .92rem; justify-content: space-between; font-variant-numeric: tabular-nums; margin-top: 5px; gap: 10px}
+.detail span {flex: none; color: var(--muted)}
+.detail strong {font-weight: 540; overflow-wrap: anywhere; text-align: right}
+.delta strong {font-weight: 740; color: var(--accent)}
+.method {padding: 20px 10px}
+.method p {font-size: .91rem; margin-top: 6px}
+footer {border-top: 1px solid var(--edge); padding: 16px 0 25px; margin-top: 24px}
+@media(max-width: 790px) {
+  .workspace {grid-template-columns: 1fr; gap: 16px}
+  .output {position: static; display: contents}
+  .result {grid-row: 1}
+  .receipt {display:grid; grid-template-columns: 1fr 1fr; padding: 12px 14px; gap: 0}
+  .group {min-width: 0; padding: 0 10px 0 0}
+  .group + .group {border-top: 0; border-left: 1px dashed #bac8bf; padding: 0 0 0 10px}
+  .detail {font-size:.82rem; flex-wrap:wrap; gap:0 8px}
+  .method {padding: 8px 0}
+}
+@media(max-width: 540px) {
+  main, .bar {width: calc(100% - 26px)}
+  .bar {height: 56px}
+  .local {font-size: .73rem}
+  h1 {margin: 24px 0 8px; font-size: clamp(1.85rem, 8.3vw, 2.6rem)}
+  .intro, #summary {font-size: .91rem}
+  .scenarios {gap: 5px; margin: 16px 0 12px; display: grid; grid-template-columns: 1fr 1fr 1.28fr}
+  .scenarios button {padding: 3px; font-size: .79rem; line-height: 1.2}
+  .entry, .result {padding: 16px 14px; border-radius: 13px}
+  .footnote {font-size:.76rem}
+  .receipt {margin: 14px 0 10px; padding: 11px}
+  .detail {display:block; margin-top: 6px}
+  .detail span {display:block; font-size:.74rem}
+  .detail strong {display:block; text-align: left; font-size:.94rem}
+  .remove, .spacer {width: 32px}
+  label {font-size: .84rem}
+  .amount {width: 45%}
+}
+.jump {display:none}
+@media(max-width:790px){.jump{display:block;text-align:center;background:var(--green);color:white;border-radius:8px;text-decoration:none;line-height:44px;margin-top:14px;font-weight:650}}
+#status {scroll-margin:65px}

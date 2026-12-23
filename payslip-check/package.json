@@ -1,0 +1,14 @@
+{
+  "name": "vetaniq-payslip-check",
+  "version": "0.1.0",
+  "description": "Check INR earnings, deductions and printed totals with exact paise arithmetic",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "exports": "./check.js",
+  "scripts": {
+    "test": "node --test",
+    "example": "node cli.js < examples/balanced.json"
+  },
+  "engines": { "node": ">=22" }
+}
