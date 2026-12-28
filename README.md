@@ -8,7 +8,9 @@
 
 [Payslip Check](./payslip-check/) is a standalone JavaScript tool for testing whether earnings, deductions and printed totals agree. It handles Indian number grouping, compares exact paise and flags missing figures. Try a browser demo with fictional examples, import the module or pass JSON to the command line.
 
-From a clone of this repository, run the commands below with Node.js 22 or newer. No packages or API keys are required.
+**Try it without installing anything.** Open [Payslip-Check.html](./payslip-check/offline/Payslip-Check.html) on GitHub and select **Download raw file**. Open the saved HTML in a browser, choose **Missing figure** and enter `4,260` for the house rent allowance. Both totals should now agree.
+
+**For developers.** Run these commands from a clone of this repository with Node.js 22 or newer. No packages or API keys are required.
 
 ```sh
 node --test
@@ -16,7 +18,7 @@ node payslip-check/cli.js < payslip-check/examples/balanced.json
 node payslip-check/build-offline.js > Payslip-Check.html
 ```
 
-Open the generated **Payslip-Check.html** in a browser. Select **Two errors** to see a gross discrepancy of +₹1,750 and a net discrepancy of −₹510. Select **Missing figure** to see why one unreadable row blocks a match.
+The generated file matches the download byte for byte. Select **Two errors** to reproduce a gross difference of +₹1,750 and a net difference of −₹510.
 
 The [MIT licence](./payslip-check/LICENSE) covers the `payslip-check/` folder only. This repository also hosts the VetanIQ website. The document parser, employer templates and statement generator live separately.
 

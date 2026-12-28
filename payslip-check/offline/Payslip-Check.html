@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en-IN">
+<!--
+MIT License
+
+Copyright (c) 2026 VetanIQ Payslip Check contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-W+cggIOOTYYxB0Zgoe7q9U2tdwChF/zt6f22n9bX1v4='; script-src 'sha256-Mujjcksoh2NoLk3pCRVgAwach6J0rjmJggd99mN4XCg='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#123d37">
+  <title>Payslip Check | VetanIQ</title>
+  <style>:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #142f2c;
+  background: #f5f5ef;
+  line-height: 1.5;
+  font-size: 16px;
+  --green: #155b4a;
+  --edge: #d5dfd8;
+  --muted: #50635f;
+  --paper: #fffefa;
+}
+* {box-sizing: border-box}
+body, h1, h2, h3, p, fieldset {margin: 0}
+main, .bar {width: min(100% - 44px, 1030px); margin: auto}
+header {background: #123d37; color: #fffefa}
+.bar, .brand, .scenarios, .row, .detail {display:flex; align-items:center}
+.bar {height: 68px; justify-content:space-between}
+.brand {font-size: 1.26rem; letter-spacing: -.045em; font-weight: 780; gap: 10px}
+.brand span {display: grid; place-items: center; width: 30px; height: 31px; background: #b8e5bf; color: #123d37; border-radius: 9px}
+.local {color: #daede5; font-size: .86rem}
+h1 {font: 500 clamp(2.2rem, 5vw, 3.6rem)/1.06 Georgia, serif; letter-spacing:-.045em; margin: 42px 0 12px}
+.intro, .note, .footnote, footer, .method p {color: var(--muted)}
+.intro {max-width: 680px; font-size: 1.04rem}
+button, input {color: inherit; font: inherit}
+button {background: transparent; border: 0; cursor: pointer; font-weight: 650; min-height:44px}
+button:focus-visible, input:focus-visible {outline: 3px solid #1675b0; outline-offset: 2px}
+.scenarios {gap: 6px; margin: 24px 0 20px; flex-wrap: wrap}
+.scenarios button {padding: 0 17px; border: 1px solid #c2cec6; border-radius: 9px; font-size: .88rem}
+button[aria-pressed=true] {background: var(--green); color: white; border-color: var(--green)}
+.workspace {display: grid; grid-template-columns: 1.04fr 1fr; gap: 24px; align-items: start}
+.entry, .result {border: 1px solid var(--edge); border-radius: 18px; background: var(--paper); padding: 24px 26px}
+.entry, .output {min-width: 0}
+h2 {font-size: 1.34rem; letter-spacing: -.03em; line-height: 1.25}
+.note, .footnote, footer {font-size: .85rem; margin-top: 6px}
+fieldset {min-width: 0; padding: 0; border: 0; border-top: 1px solid var(--edge); margin-top: 19px}
+legend, .kicker {font-size: .72rem; font-weight: 750; letter-spacing: .115em; text-transform: uppercase; color: var(--green)}
+legend {padding: 0 10px 0 0; margin-bottom: 7px}
+.row {gap: 6px; justify-content: space-between; min-height: 51px}
+label {font-size: .915rem; flex: 1; min-width: 0; overflow-wrap: anywhere}
+.amount {width: min(46%, 165px); position: relative}
+.amount::before {content: "₹"; position: absolute; left: 10px; top: 9px; color: var(--muted); pointer-events: none}
+input {font-variant-numeric: tabular-nums; width: 100%; min-width: 0; height: 43px; background: white; text-align: right; padding: 5px 10px 5px 25px; border-radius: 8px; border: 1px solid #b4c5bc}
+input[aria-invalid=true] {background: #fff4e5; border-color: #a6441c}
+.remove, .spacer {width: 40px; padding: 0; flex: none}
+.remove {font-size: 1.3rem; color: var(--muted); border-radius: 6px}
+.remove:hover {background: #fbe9de; color: #923812}
+.add {font-size: .87rem; padding: 0 5px; color: var(--green)}
+.add:hover {text-decoration: underline}
+.issue {font-size: .82rem; margin-bottom: 8px; color: #903e12}
+.output {position: sticky; top: 16px}
+.result {background: #e4f2e9; border-color: #c4ddcf; --accent: #14543d}
+[data-status=mismatch] {background: #fbecdd; border-color: #ead1b9; --accent: #923512}
+[data-status=incomplete], [data-status=invalid] {background: #f7efd1; border-color: #e0d2a7; --accent: #6c5209}
+.kicker, #status {color: var(--accent)}
+#status {margin: 7px 0 9px; font-size: clamp(1.5rem, 2.75vw, 2rem)}
+#summary {font-size: .96rem}
+.receipt {background: var(--paper); margin: 19px 0 12px; padding: 0 20px; border-radius: 12px; box-shadow: 0 2px 3px #153a2810}
+.group {padding: 16px 0}
+.group + .group {border-top: 1px dashed #bac8bf}
+h3 {font-size: 1.02rem; letter-spacing: -.02em}
+.detail {font-size: .92rem; justify-content: space-between; font-variant-numeric: tabular-nums; margin-top: 5px; gap: 10px}
+.detail span {flex: none; color: var(--muted)}
+.detail strong {font-weight: 540; overflow-wrap: anywhere; text-align: right}
+.delta strong {font-weight: 740; color: var(--accent)}
+.method {padding: 20px 10px}
+.method p {font-size: .91rem; margin-top: 6px}
+footer {border-top: 1px solid var(--edge); padding: 16px 0 25px; margin-top: 24px}
+@media(max-width: 790px) {
+  .workspace {grid-template-columns: 1fr; gap: 16px}
+  .output {position: static; display: contents}
+  .result {grid-row: 1}
+  .receipt {display:grid; grid-template-columns: 1fr 1fr; padding: 12px 14px; gap: 0}
+  .group {min-width: 0; padding: 0 10px 0 0}
+  .group + .group {border-top: 0; border-left: 1px dashed #bac8bf; padding: 0 0 0 10px}
+  .detail {font-size:.82rem; flex-wrap:wrap; gap:0 8px}
+  .method {padding: 8px 0}
+}
+@media(max-width: 540px) {
+  main, .bar {width: calc(100% - 26px)}
+  .bar {height: 56px}
+  .local {font-size: .73rem}
+  h1 {margin: 24px 0 8px; font-size: clamp(1.85rem, 8.3vw, 2.6rem)}
+  .intro, #summary {font-size: .91rem}
+  .scenarios {gap: 5px; margin: 16px 0 12px; display: grid; grid-template-columns: 1fr 1fr 1.28fr}
+  .scenarios button {padding: 3px; font-size: .79rem; line-height: 1.2}
+  .entry, .result {padding: 16px 14px; border-radius: 13px}
+  .footnote {font-size:.76rem}
+  .receipt {margin: 14px 0 10px; padding: 11px}
+  .detail {display:block; margin-top: 6px}
+  .detail span {display:block; font-size:.74rem}
+  .detail strong {display:block; text-align: left; font-size:.94rem}
+  .remove, .spacer {width: 32px}
+  label {font-size: .84rem}
+  .amount {width: 45%}
+}
+.jump {display:none}
+@media(max-width:790px){.jump{display:block;text-align:center;background:var(--green);color:white;border-radius:8px;text-decoration:none;line-height:44px;margin-top:14px;font-weight:650}}
+#status {scroll-margin:65px}
+</style>
+  <script type="module">/**
+ * Check one INR statement against all listed line items.
+ * No I/O, no implicit rounding. All public amounts are decimal strings.
+ */
+
+// Validate the grouping before removing commas. Accept 1,23,456 and 123,456.
+const amountPattern = /^([+-]?)(?:₹|INR)?[ \u00a0]*(\d+|[1-9]\d{0,2}(?:,\d{3})+|[1-9]\d?(?:,\d{2})+,\d{3})(?:\.(\d{1,2}))?$/u
+
+function toPaise(value, field, issues) {
+  if (value == null || (typeof value === 'string' && value.trim() === '')) {
+    issues.push({field, code: 'missing'})
+    return null
+  }
+  const parts = typeof value === 'string' && value.length <= 64
+    ? amountPattern.exec(value.trim()) : null
+  if (!parts) {
+    issues.push({field, code: 'invalid_amount'})
+    return null
+  }
+  const [, sign, whole, fraction = ''] = parts
+  const magnitude = BigInt(whole.replaceAll(',', '') + fraction.padEnd(2, '0'))
+  return sign === '-' ? -magnitude : magnitude
+}
+
+function sumLines(lines, field, issues) {
+  if (lines == null || (field === 'earnings' && Array.isArray(lines) && !lines.length)) {
+    issues.push({field, code: 'missing'})
+    return null
+  }
+  if (!Array.isArray(lines) || lines.length > 1000) {
+    issues.push({field, code: 'invalid_list'})
+    return null
+  }
+  let total = 0n
+  // Unlike map/reduce, visiting by index catches holes in sparse arrays.
+  for (let i = 0; i < lines.length; i++) {
+    const value = toPaise(lines[i], field + '[' + i + ']', issues)
+    if (field === 'deductions' && value !== null && value < 0n) {
+      issues.push({field: field + '[' + i + ']', code: 'negative_deduction'})
+      total = null
+    } else {
+      total = total === null || value === null ? null : total + value
+    }
+  }
+  return total
+}
+
+function decimal(paise) {
+  if (paise === null) return null
+  const digits = (paise < 0n ? -paise : paise).toString().padStart(3, '0')
+  return (paise < 0n ? '-' : '') + digits.slice(0, -2) + '.' + digits.slice(-2)
+}
+
+function compare(calculated, printed) {
+  const difference = calculated === null || printed === null ? null : printed - calculated
+  return {
+    calculated: decimal(calculated),
+    printed: decimal(printed),
+    difference: decimal(difference),
+    status: difference === null ? 'unknown' : difference === 0n ? 'match' : 'mismatch'
+  }
+}
+
+/**
+ * @param {{earnings: (string|null)[], deductions: (string|null)[],
+ *          gross: string|null, net: string|null, deductionTotal?: string|null}} statement
+ * @returns A JSON-safe report. Only status === 'match' passes every check.
+ */
+function checkPayslip(statement) {
+  const issues = []
+  const isObject = statement !== null && typeof statement === 'object' && !Array.isArray(statement)
+  const input = isObject ? statement : {}
+  if (!isObject) issues.push({field: 'statement', code: 'invalid_statement'})
+  const allowed = ['earnings', 'deductions', 'gross', 'net', 'deductionTotal']
+  if (Object.keys(input).some(key => !allowed.includes(key))) {
+    issues.push({field: 'statement', code: 'unexpected_field'})
+  }
+
+  const gross = sumLines(input.earnings, 'earnings', issues)
+  const deductions = sumLines(input.deductions, 'deductions', issues)
+  // Never use printed gross to calculate net. Two misread totals could agree.
+  const net = gross === null || deductions === null ? null : gross - deductions
+  const checks = {
+    gross: compare(gross, toPaise(input.gross, 'gross', issues)),
+    net: compare(net, toPaise(input.net, 'net', issues))
+  }
+  if (Object.hasOwn(input, 'deductionTotal')) {
+    checks.deductionTotal = compare(deductions, toPaise(input.deductionTotal, 'deductionTotal', issues))
+  }
+
+  let status = 'match'
+  if (issues.some(item => item.code !== 'missing')) status = 'invalid'
+  else if (issues.length) status = 'incomplete'
+  else if (Object.values(checks).some(check => check.status === 'mismatch')) status = 'mismatch'
+
+  return {status, checks, calculatedDeductions: decimal(deductions), issues}
+}
+
+
+
+const byId = id => document.getElementById(id)
+const fields = {earnings: [], deductions: [], printed: []}
+const buttons = document.querySelectorAll('[data-case]')
+const format = new Intl.NumberFormat('en-IN', {maximumFractionDigits: 0})
+let sequence = 0
+
+function money(value, showPlus = false) {
+  if (value === null) return 'Unknown'
+  const [whole, fraction] = value.replace(/^-/, '').split('.')
+  const sign = value.startsWith('-') ? '−' : showPlus && value !== '0.00' ? '+' : ''
+  return sign + '₹' + format.format(BigInt(whole)) + '.' + fraction
+}
+
+function element(tag, text, className) {
+  const node = document.createElement(tag)
+  if (text) node.textContent = text
+  if (className) node.className = className
+  return node
+}
+
+function markCustom() {
+  for (const button of buttons) button.setAttribute('aria-pressed', 'false')
+}
+
+function addField(section, title, value) {
+  const box = element('div')
+  const row = element('div', '', 'row')
+  const label = element('label', title)
+  const container = element('div', '', 'amount')
+  const input = element('input')
+  const issue = element('div', '', 'issue')
+  input.id = 'amount-' + (++sequence)
+  input.inputMode = 'decimal'
+  input.autocomplete = 'off'
+  input.spellcheck = false
+  input.value = value
+  label.htmlFor = input.id
+  issue.id = 'help-' + sequence
+  input.setAttribute('aria-describedby', issue.id)
+  container.append(input)
+  row.append(label, container)
+  const field = {input, issue, box, label}
+  fields[section].push(field)
+  input.addEventListener('input', () => { markCustom(); render() })
+
+  if (section === 'printed') {
+    row.append(element('span', '', 'spacer'))
+  } else {
+    const remove = element('button', '×', 'remove')
+    remove.type = 'button'
+    remove.setAttribute('aria-label', 'Remove ' + title)
+    remove.addEventListener('click', () => {
+      const items = fields[section]
+      const position = items.indexOf(field)
+      items.splice(position, 1)
+      box.remove()
+      markCustom()
+      render()
+      const next = items[position] || items[position - 1]
+      if (next) next.input.focus()
+      else document.querySelector('[data-add="' + section + '"]').focus()
+    })
+    row.append(remove)
+  }
+  box.append(row, issue)
+  byId(section).append(box)
+  return input
+}
+
+function comparison(title, check) {
+  const group = element('div', '', 'group')
+  group.append(element('h3', title))
+  for (const [label, key] of [['Printed','printed'], ['Calculated','calculated'], ['Difference','difference']]) {
+    const delta = key === 'difference'
+    const line = element('div', '', delta ? 'detail delta' : 'detail')
+    line.append(element('span', label), element('strong', money(check[key], delta)))
+    group.append(line)
+  }
+  return group
+}
+
+function render() {
+  const amounts = key => fields[key].map(item => item.input.value)
+  const [gross, net] = amounts('printed')
+  const result = checkPayslip({earnings: amounts('earnings'), deductions: amounts('deductions'), gross, net})
+  const {status, checks, issues} = result
+  const mismatches = Object.values(checks).filter(check => check.status === 'mismatch').length
+  const notes = {
+    match: ['Both totals match', 'Compare the entries with the original to check that no rows are missing.'],
+    mismatch: [mismatches === 1 ? 'One total differs' : 'Both totals differ',
+      'Check the highlighted differences against the original. Look for a missed row or a misread digit.'],
+    invalid: ['Check the amounts', 'Use digits and up to two decimal places. Enter deductions as positive amounts.'],
+    incomplete: ['Missing information', fields.earnings.length
+      ? 'Fill the blank entries before accepting the totals. A blank amount stays unknown.'
+      : 'Add at least one earning before checking the statement.']
+  }
+  const refs = {gross: fields.printed[0], net: fields.printed[1]}
+  for (const key of ['earnings','deductions']) {
+    fields[key].forEach((entry, index) => { refs[key + '[' + index + ']'] = entry })
+    document.querySelector('[data-add="' + key + '"]').disabled = fields[key].length >= 1000
+  }
+  for (const [key, entry] of Object.entries(refs)) {
+    const error = issues.find(item => item.field === key)
+    const help = {missing:'Enter a value or leave this unknown.', negative_deduction:'Deductions must be zero or positive.',
+      invalid_amount:'Use a rupee amount such as 1,234.50.'}
+    entry.issue.textContent = error ? help[error.code] : ''
+    entry.issue.hidden = !error
+    entry.input.setAttribute('aria-invalid', String(Boolean(error)))
+  }
+  byId('status').closest('.result').dataset.status = status
+  byId('status').textContent = notes[status][0]
+  byId('summary').textContent = notes[status][1]
+  byId('receipt').replaceChildren(comparison('Gross pay', checks.gross), comparison('Net pay', checks.net))
+}
+
+const counter = {earnings: 0, deductions: 0}
+function loadExample(name) {
+  for (const key of Object.keys(fields)) {
+    fields[key] = []
+    byId(key).replaceChildren()
+  }
+  counter.earnings = 3
+  counter.deductions = 1
+  addField('earnings', 'Basic pay', '42,600')
+  addField('earnings', 'Dearness allowance', '22,578')
+  addField('earnings', 'House rent allowance', name === 'missing' ? '' : '4,260')
+  addField('deductions', 'Pension contribution', '6,518')
+  addField('printed', 'Gross pay', name === 'discrepancy' ? '71,188' : '69,438')
+  addField('printed', 'Net pay', name === 'discrepancy' ? '62,410' : '62,920')
+  for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.case === name))
+  render()
+}
+
+for (const button of buttons) button.addEventListener('click', () => loadExample(button.dataset.case))
+for (const button of document.querySelectorAll('[data-add]')) {
+  button.addEventListener('click', () => {
+    const key = button.dataset.add
+    const title = (key === 'earnings' ? 'Earning ' : 'Deduction ') + (++counter[key])
+    const input = addField(key, title, '')
+    markCustom()
+    render()
+    input.focus()
+  })
+}
+loadExample('discrepancy')
+</script>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <div class="brand"><span aria-hidden="true">V</span> VetanIQ</div>
+      <div class="local">Local calculation · INR</div>
+    </div>
+  </header>
+  <main>
+    <h1>Do the totals add up?</h1>
+    <p class="intro">Try an example or change the amounts. This demo uses fictional figures. Keep real salary records private.</p>
+    <noscript>Enable JavaScript to run the checker.</noscript>
+    <div class="scenarios" role="group" aria-label="Try a sample">
+      <button type="button" data-case="discrepancy" aria-pressed="true">Two errors</button>
+      <button type="button" data-case="balanced" aria-pressed="false">Balanced</button>
+      <button type="button" data-case="missing" aria-pressed="false">Missing figure</button>
+    </div>
+    <div class="workspace">
+      <section class="entry" aria-labelledby="items-heading">
+        <h2 id="items-heading">Statement entries</h2>
+        <p class="note">Enter amounts in rupees. Leave unreadable figures blank.</p>
+        <fieldset>
+          <legend>Earnings</legend>
+          <div id="earnings"></div>
+          <button class="add" type="button" data-add="earnings">+ Add earning</button>
+        </fieldset>
+        <fieldset>
+          <legend>Deductions</legend>
+          <div id="deductions"></div>
+          <button class="add" type="button" data-add="deductions">+ Add deduction</button>
+        </fieldset>
+        <fieldset>
+          <legend>Printed totals</legend>
+          <div id="printed"></div>
+        </fieldset>
+        <a class="jump" href="#status">View the results ↑</a>
+      </section>
+      <section class="output" aria-labelledby="status" aria-live="polite" aria-atomic="true">
+        <div class="result">
+          <div class="kicker">Arithmetic check</div>
+          <h2 id="status" tabindex="-1">Loading example…</h2>
+          <p id="summary"></p>
+          <div class="receipt" id="receipt"></div>
+          <p class="footnote">Difference = printed amount − calculated amount.</p>
+        </div>
+        <div class="method">
+          <h3>How to read this check</h3>
+          <p>Gross pay is the sum of earnings. Net pay is that sum minus all deductions. A match only confirms the arithmetic for the rows shown.</p>
+        </div>
+      </section>
+    </div>
+    <footer>The checker runs in this page. It doesn’t upload or save any entries.</footer>
+  </main>
+</body>
+</html>

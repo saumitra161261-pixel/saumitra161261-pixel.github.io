@@ -16,7 +16,7 @@ Please leave real employee names, identifiers, payslips, screenshots and employe
 
 1. Reproduce the issue with synthetic values and add a failing case in [test](./test/).
 2. Keep parsing and arithmetic in [check.js](./check.js). Both the browser and the command line use this module.
-3. Run `node --test` from this directory. If the input contract changes, include a malformed example as well as a valid one.
+3. When the demo, module, licence or build script changes, regenerate the download from this directory with `node build-offline.js > offline/Payslip-Check.html` using a shell that preserves UTF-8. Run `node --test` from this directory. If the input contract changes, include a malformed example as well as a valid one.
 4. For visual changes, try all three examples, keyboard navigation, a narrow screen, adding a row and removing the last deduction. Check the browser network panel while editing. Entries must stay local.
 5. Explain the change and its limits in the pull request. Update the input table for any new accepted notation.
 

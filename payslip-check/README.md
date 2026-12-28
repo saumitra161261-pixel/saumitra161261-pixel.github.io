@@ -4,6 +4,8 @@ A dependency-free JavaScript module for checking one INR salary statement. Give 
 
 A match confirms the arithmetic of the supplied rows. It cannot detect two omitted rows that cancel one another, verify the document, determine entitlements, extract text or calculate tax.
 
+For a quick trial, open the [offline edition](./offline/Payslip-Check.html) on GitHub, choose **Download raw file** and open the saved file in a browser. Select **Two errors** to reproduce the example below.
+
 ## Reproduce a discrepancy
 
 Run these commands from the `payslip-check` folder with Node.js 22 or newer. There is no install step.
