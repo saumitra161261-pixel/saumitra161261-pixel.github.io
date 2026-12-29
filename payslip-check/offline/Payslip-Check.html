@@ -26,7 +26,7 @@ SOFTWARE.
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-W+cggIOOTYYxB0Zgoe7q9U2tdwChF/zt6f22n9bX1v4='; script-src 'sha256-Mujjcksoh2NoLk3pCRVgAwach6J0rjmJggd99mN4XCg='; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-+mC80nl+NIYCdLxMEK3p9dkjkrcwPxrPR5Clqr3HfHk='; script-src 'sha256-8UqZllV5Xyqdv9hVlLqhvYH3xQcxstY4GfspdUEFVss='; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#123d37">
   <title>Payslip Check | VetanIQ</title>
@@ -55,7 +55,7 @@ h1 {font: 500 clamp(2.2rem, 5vw, 3.6rem)/1.06 Georgia, serif; letter-spacing:-.0
 .intro {max-width: 680px; font-size: 1.04rem}
 button, input {color: inherit; font: inherit}
 button {background: transparent; border: 0; cursor: pointer; font-weight: 650; min-height:44px}
-button:focus-visible, input:focus-visible {outline: 3px solid #1675b0; outline-offset: 2px}
+button:focus-visible, input:focus-visible, a:focus-visible {outline: 3px solid #1675b0; outline-offset: 2px}
 .scenarios {gap: 6px; margin: 24px 0 20px; flex-wrap: wrap}
 .scenarios button {padding: 0 17px; border: 1px solid #c2cec6; border-radius: 9px; font-size: .88rem}
 button[aria-pressed=true] {background: var(--green); color: white; border-color: var(--green)}
@@ -72,6 +72,7 @@ label {font-size: .915rem; flex: 1; min-width: 0; overflow-wrap: anywhere}
 .amount {width: min(46%, 165px); position: relative}
 .amount::before {content: "₹"; position: absolute; left: 10px; top: 9px; color: var(--muted); pointer-events: none}
 input {font-variant-numeric: tabular-nums; width: 100%; min-width: 0; height: 43px; background: white; text-align: right; padding: 5px 10px 5px 25px; border-radius: 8px; border: 1px solid #b4c5bc}
+input::placeholder {color: #5d706b}
 input[aria-invalid=true] {background: #fff4e5; border-color: #a6441c}
 .remove, .spacer {width: 40px; padding: 0; flex: none}
 .remove {font-size: 1.3rem; color: var(--muted); border-radius: 6px}
@@ -89,6 +90,7 @@ input[aria-invalid=true] {background: #fff4e5; border-color: #a6441c}
 .receipt {background: var(--paper); margin: 19px 0 12px; padding: 0 20px; border-radius: 12px; box-shadow: 0 2px 3px #153a2810}
 .group {padding: 16px 0}
 .group + .group {border-top: 1px dashed #bac8bf}
+.group-note {font-size: .8rem; color: var(--muted); margin-top: 6px}
 h3 {font-size: 1.02rem; letter-spacing: -.02em}
 .detail {font-size: .92rem; justify-content: space-between; font-variant-numeric: tabular-nums; margin-top: 5px; gap: 10px}
 .detail span {flex: none; color: var(--muted)}
@@ -104,6 +106,12 @@ footer {border-top: 1px solid var(--edge); padding: 16px 0 25px; margin-top: 24p
   .receipt {display:grid; grid-template-columns: 1fr 1fr; padding: 12px 14px; gap: 0}
   .group {min-width: 0; padding: 0 10px 0 0}
   .group + .group {border-top: 0; border-left: 1px dashed #bac8bf; padding: 0 0 0 10px}
+  .group:nth-child(3) {grid-column: 1 / -1; border-left: 0; border-top: 1px dashed #bac8bf; margin-top: 10px; padding: 10px 0 0}
+  .group:nth-child(3):not(.summary-only) {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px}
+  .group:nth-child(3):not(.summary-only) h3 {grid-column: 1 / -1}
+  .group:nth-child(3) .detail {display: block; margin-top: 4px}
+  .group:nth-child(3) .detail span, .group:nth-child(3) .detail strong {display: block; text-align: left}
+  .group:nth-child(3).summary-only .detail {display: flex; align-items: baseline; justify-content: space-between}
   .detail {font-size:.82rem; flex-wrap:wrap; gap:0 8px}
   .method {padding: 8px 0}
 }
@@ -121,9 +129,12 @@ footer {border-top: 1px solid var(--edge); padding: 16px 0 25px; margin-top: 24p
   .detail {display:block; margin-top: 6px}
   .detail span {display:block; font-size:.74rem}
   .detail strong {display:block; text-align: left; font-size:.94rem}
+  .group:nth-child(3):not(.summary-only) {grid-template-columns: 1fr 1fr}
+  .group:nth-child(3) .detail strong {font-size: .88rem}
   .remove, .spacer {width: 32px}
   label {font-size: .84rem}
-  .amount {width: 45%}
+  .amount {width: min(49%, 170px)}
+  input {padding-left: 22px; padding-right: 8px}
 }
 .jump {display:none}
 @media(max-width:790px){.jump{display:block;text-align:center;background:var(--green);color:white;border-radius:8px;text-decoration:none;line-height:44px;margin-top:14px;font-weight:650}}
@@ -253,7 +264,7 @@ function markCustom() {
   for (const button of buttons) button.setAttribute('aria-pressed', 'false')
 }
 
-function addField(section, title, value) {
+function addField(section, title, value, options = {}) {
   const box = element('div')
   const row = element('div', '', 'row')
   const label = element('label', title)
@@ -265,6 +276,7 @@ function addField(section, title, value) {
   input.autocomplete = 'off'
   input.spellcheck = false
   input.value = value
+  if (options.placeholder) input.placeholder = options.placeholder
   label.htmlFor = input.id
   issue.id = 'help-' + sequence
   input.setAttribute('aria-describedby', issue.id)
@@ -310,30 +322,50 @@ function comparison(title, check) {
   return group
 }
 
+function deductionSummary(calculated) {
+  const group = element('div', '', 'group summary-only')
+  group.append(element('h3', 'Total deductions'))
+  const line = element('div', '', 'detail')
+  line.append(element('span', 'Calculated'), element('strong', money(calculated)))
+  const hint = element('p', 'Enter the printed deduction subtotal to check it.', 'group-note')
+  group.append(line, hint)
+  return group
+}
+
 function render() {
   const amounts = key => fields[key].map(item => item.input.value)
-  const [gross, net] = amounts('printed')
-  const result = checkPayslip({earnings: amounts('earnings'), deductions: amounts('deductions'), gross, net})
-  const {status, checks, issues} = result
+  const [gross, net, deductionTotal] = amounts('printed')
+  const statement = {earnings: amounts('earnings'), deductions: amounts('deductions'), gross, net}
+  // Keep blank optional deductionTotal omitted so it does not mark the statement incomplete.
+  if (typeof deductionTotal === 'string' && deductionTotal.trim() !== '') {
+    statement.deductionTotal = deductionTotal
+  }
+  const result = checkPayslip(statement)
+  const {status, checks, calculatedDeductions, issues} = result
+  const totalChecks = Object.keys(checks).length
   const mismatches = Object.values(checks).filter(check => check.status === 'mismatch').length
+  const allLabel = totalChecks === 2 ? 'Both' : 'All ' + totalChecks
   const notes = {
-    match: ['Both totals match', 'Compare the entries with the original to check that no rows are missing.'],
-    mismatch: [mismatches === 1 ? 'One total differs' : 'Both totals differ',
+    match: [allLabel + ' totals match', 'Compare the entries with the original to check that no rows are missing.'],
+    mismatch: [mismatches === 1 ? 'One total differs' : (mismatches === 2 && totalChecks === 2 ? 'Both totals differ' : mismatches + ' totals differ'),
       'Check the highlighted differences against the original. Look for a missed row or a misread digit.'],
-    invalid: ['Check the amounts', 'Use digits and up to two decimal places. Enter deductions as positive amounts.'],
+    invalid: ['Check the amounts', 'Use digits, valid comma grouping and up to two decimal places. Enter deductions as positive amounts.'],
     incomplete: ['Missing information', fields.earnings.length
-      ? 'Fill the blank entries before accepting the totals. A blank amount stays unknown.'
+      ? 'Fill the blank required entries before accepting the totals. A blank amount stays unknown.'
       : 'Add at least one earning before checking the statement.']
   }
-  const refs = {gross: fields.printed[0], net: fields.printed[1]}
+  const refs = {gross: fields.printed[0], net: fields.printed[1], deductionTotal: fields.printed[2]}
   for (const key of ['earnings','deductions']) {
     fields[key].forEach((entry, index) => { refs[key + '[' + index + ']'] = entry })
     document.querySelector('[data-add="' + key + '"]').disabled = fields[key].length >= 1000
   }
   for (const [key, entry] of Object.entries(refs)) {
     const error = issues.find(item => item.field === key)
-    const help = {missing:'Enter a value or leave this unknown.', negative_deduction:'Deductions must be zero or positive.',
-      invalid_amount:'Use a rupee amount such as 1,234.50.'}
+    const help = {
+      missing: 'Enter an amount, or leave blank if unreadable.',
+      negative_deduction: 'Enter zero or a positive amount. Deductions are subtracted automatically.',
+      invalid_amount: 'Use a valid INR amount (up to 2 decimal places, e.g. 1,234.50).'
+    }
     entry.issue.textContent = error ? help[error.code] : ''
     entry.issue.hidden = !error
     entry.input.setAttribute('aria-invalid', String(Boolean(error)))
@@ -341,7 +373,10 @@ function render() {
   byId('status').closest('.result').dataset.status = status
   byId('status').textContent = notes[status][0]
   byId('summary').textContent = notes[status][1]
-  byId('receipt').replaceChildren(comparison('Gross pay', checks.gross), comparison('Net pay', checks.net))
+  const cards = [comparison('Gross pay', checks.gross), comparison('Net pay', checks.net)]
+  if (checks.deductionTotal) cards.push(comparison('Total deductions', checks.deductionTotal))
+  else cards.push(deductionSummary(calculatedDeductions))
+  byId('receipt').replaceChildren(...cards)
 }
 
 const counter = {earnings: 0, deductions: 0}
@@ -358,6 +393,7 @@ function loadExample(name) {
   addField('deductions', 'Pension contribution', '6,518')
   addField('printed', 'Gross pay', name === 'discrepancy' ? '71,188' : '69,438')
   addField('printed', 'Net pay', name === 'discrepancy' ? '62,410' : '62,920')
+  addField('printed', 'Total deductions (optional)', '', {placeholder: 'Optional'})
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.case === name))
   render()
 }
@@ -412,8 +448,8 @@ loadExample('discrepancy')
         </fieldset>
         <a class="jump" href="#status">View the results ↑</a>
       </section>
-      <section class="output" aria-labelledby="status" aria-live="polite" aria-atomic="true">
-        <div class="result">
+      <section class="output" aria-labelledby="status">
+        <div class="result" aria-live="polite" aria-atomic="true">
           <div class="kicker">Arithmetic check</div>
           <h2 id="status" tabindex="-1">Loading example…</h2>
           <p id="summary"></p>

@@ -23,7 +23,7 @@ h1 {font: 500 clamp(2.2rem, 5vw, 3.6rem)/1.06 Georgia, serif; letter-spacing:-.0
 .intro {max-width: 680px; font-size: 1.04rem}
 button, input {color: inherit; font: inherit}
 button {background: transparent; border: 0; cursor: pointer; font-weight: 650; min-height:44px}
-button:focus-visible, input:focus-visible {outline: 3px solid #1675b0; outline-offset: 2px}
+button:focus-visible, input:focus-visible, a:focus-visible {outline: 3px solid #1675b0; outline-offset: 2px}
 .scenarios {gap: 6px; margin: 24px 0 20px; flex-wrap: wrap}
 .scenarios button {padding: 0 17px; border: 1px solid #c2cec6; border-radius: 9px; font-size: .88rem}
 button[aria-pressed=true] {background: var(--green); color: white; border-color: var(--green)}
@@ -40,6 +40,7 @@ label {font-size: .915rem; flex: 1; min-width: 0; overflow-wrap: anywhere}
 .amount {width: min(46%, 165px); position: relative}
 .amount::before {content: "₹"; position: absolute; left: 10px; top: 9px; color: var(--muted); pointer-events: none}
 input {font-variant-numeric: tabular-nums; width: 100%; min-width: 0; height: 43px; background: white; text-align: right; padding: 5px 10px 5px 25px; border-radius: 8px; border: 1px solid #b4c5bc}
+input::placeholder {color: #5d706b}
 input[aria-invalid=true] {background: #fff4e5; border-color: #a6441c}
 .remove, .spacer {width: 40px; padding: 0; flex: none}
 .remove {font-size: 1.3rem; color: var(--muted); border-radius: 6px}
@@ -57,6 +58,7 @@ input[aria-invalid=true] {background: #fff4e5; border-color: #a6441c}
 .receipt {background: var(--paper); margin: 19px 0 12px; padding: 0 20px; border-radius: 12px; box-shadow: 0 2px 3px #153a2810}
 .group {padding: 16px 0}
 .group + .group {border-top: 1px dashed #bac8bf}
+.group-note {font-size: .8rem; color: var(--muted); margin-top: 6px}
 h3 {font-size: 1.02rem; letter-spacing: -.02em}
 .detail {font-size: .92rem; justify-content: space-between; font-variant-numeric: tabular-nums; margin-top: 5px; gap: 10px}
 .detail span {flex: none; color: var(--muted)}
@@ -72,6 +74,12 @@ footer {border-top: 1px solid var(--edge); padding: 16px 0 25px; margin-top: 24p
   .receipt {display:grid; grid-template-columns: 1fr 1fr; padding: 12px 14px; gap: 0}
   .group {min-width: 0; padding: 0 10px 0 0}
   .group + .group {border-top: 0; border-left: 1px dashed #bac8bf; padding: 0 0 0 10px}
+  .group:nth-child(3) {grid-column: 1 / -1; border-left: 0; border-top: 1px dashed #bac8bf; margin-top: 10px; padding: 10px 0 0}
+  .group:nth-child(3):not(.summary-only) {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px}
+  .group:nth-child(3):not(.summary-only) h3 {grid-column: 1 / -1}
+  .group:nth-child(3) .detail {display: block; margin-top: 4px}
+  .group:nth-child(3) .detail span, .group:nth-child(3) .detail strong {display: block; text-align: left}
+  .group:nth-child(3).summary-only .detail {display: flex; align-items: baseline; justify-content: space-between}
   .detail {font-size:.82rem; flex-wrap:wrap; gap:0 8px}
   .method {padding: 8px 0}
 }
@@ -89,9 +97,12 @@ footer {border-top: 1px solid var(--edge); padding: 16px 0 25px; margin-top: 24p
   .detail {display:block; margin-top: 6px}
   .detail span {display:block; font-size:.74rem}
   .detail strong {display:block; text-align: left; font-size:.94rem}
+  .group:nth-child(3):not(.summary-only) {grid-template-columns: 1fr 1fr}
+  .group:nth-child(3) .detail strong {font-size: .88rem}
   .remove, .spacer {width: 32px}
   label {font-size: .84rem}
-  .amount {width: 45%}
+  .amount {width: min(49%, 170px)}
+  input {padding-left: 22px; padding-right: 8px}
 }
 .jump {display:none}
 @media(max-width:790px){.jump{display:block;text-align:center;background:var(--green);color:white;border-radius:8px;text-decoration:none;line-height:44px;margin-top:14px;font-weight:650}}

@@ -29,7 +29,7 @@ Net comes directly from the line items. Using the printed gross as the starting 
 
 For a portable copy, run `node build-offline.js > Payslip-Check.html` from this folder. Open the resulting file in your browser. It contains the demo, styles, arithmetic module and MIT notice in one file. No server is required for this copy.
 
-To develop with the source files, run `python3 -m http.server 8000 --bind 127.0.0.1` from this directory and open [the local page](http://127.0.0.1:8000/). Select **Missing figure**, then enter `4,260` as the housing allowance. Both totals should match. Change the amount by a single paisa to see the difference.
+To develop with the source files, run `python3 -m http.server 8000 --bind 127.0.0.1` from this directory and open [the local page](http://127.0.0.1:8000/). Select **Missing figure**, then enter `4,260` as the housing allowance. Both totals should match. You can also enter a printed subtotal in **Total deductions (optional)** to verify it independently—leaving it blank keeps it omitted rather than marking the statement incomplete. Change any amount by a single paisa to see the difference.
 
 The browser uses the [same module](./check.js) as the CLI. It has no document upload, analytics or persistent storage. Use invented examples. The CLI prints the supplied and calculated totals to standard output, so keep real payroll records out of shared logs.
 
