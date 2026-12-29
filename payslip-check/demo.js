@@ -24,7 +24,7 @@ function markCustom() {
   for (const button of buttons) button.setAttribute('aria-pressed', 'false')
 }
 
-function addField(section, title, value) {
+function addField(section, title, value, options = {}) {
   const box = element('div')
   const row = element('div', '', 'row')
   const label = element('label', title)
@@ -36,6 +36,7 @@ function addField(section, title, value) {
   input.autocomplete = 'off'
   input.spellcheck = false
   input.value = value
+  if (options.placeholder) input.placeholder = options.placeholder
   label.htmlFor = input.id
   issue.id = 'help-' + sequence
   input.setAttribute('aria-describedby', issue.id)
@@ -81,30 +82,50 @@ function comparison(title, check) {
   return group
 }
 
+function deductionSummary(calculated) {
+  const group = element('div', '', 'group summary-only')
+  group.append(element('h3', 'Total deductions'))
+  const line = element('div', '', 'detail')
+  line.append(element('span', 'Calculated'), element('strong', money(calculated)))
+  const hint = element('p', 'Enter the printed deduction subtotal to check it.', 'group-note')
+  group.append(line, hint)
+  return group
+}
+
 function render() {
   const amounts = key => fields[key].map(item => item.input.value)
-  const [gross, net] = amounts('printed')
-  const result = checkPayslip({earnings: amounts('earnings'), deductions: amounts('deductions'), gross, net})
-  const {status, checks, issues} = result
+  const [gross, net, deductionTotal] = amounts('printed')
+  const statement = {earnings: amounts('earnings'), deductions: amounts('deductions'), gross, net}
+  // Keep blank optional deductionTotal omitted so it does not mark the statement incomplete.
+  if (typeof deductionTotal === 'string' && deductionTotal.trim() !== '') {
+    statement.deductionTotal = deductionTotal
+  }
+  const result = checkPayslip(statement)
+  const {status, checks, calculatedDeductions, issues} = result
+  const totalChecks = Object.keys(checks).length
   const mismatches = Object.values(checks).filter(check => check.status === 'mismatch').length
+  const allLabel = totalChecks === 2 ? 'Both' : 'All ' + totalChecks
   const notes = {
-    match: ['Both totals match', 'Compare the entries with the original to check that no rows are missing.'],
-    mismatch: [mismatches === 1 ? 'One total differs' : 'Both totals differ',
+    match: [allLabel + ' totals match', 'Compare the entries with the original to check that no rows are missing.'],
+    mismatch: [mismatches === 1 ? 'One total differs' : (mismatches === 2 && totalChecks === 2 ? 'Both totals differ' : mismatches + ' totals differ'),
       'Check the highlighted differences against the original. Look for a missed row or a misread digit.'],
-    invalid: ['Check the amounts', 'Use digits and up to two decimal places. Enter deductions as positive amounts.'],
+    invalid: ['Check the amounts', 'Use digits, valid comma grouping and up to two decimal places. Enter deductions as positive amounts.'],
     incomplete: ['Missing information', fields.earnings.length
-      ? 'Fill the blank entries before accepting the totals. A blank amount stays unknown.'
+      ? 'Fill the blank required entries before accepting the totals. A blank amount stays unknown.'
       : 'Add at least one earning before checking the statement.']
   }
-  const refs = {gross: fields.printed[0], net: fields.printed[1]}
+  const refs = {gross: fields.printed[0], net: fields.printed[1], deductionTotal: fields.printed[2]}
   for (const key of ['earnings','deductions']) {
     fields[key].forEach((entry, index) => { refs[key + '[' + index + ']'] = entry })
     document.querySelector('[data-add="' + key + '"]').disabled = fields[key].length >= 1000
   }
   for (const [key, entry] of Object.entries(refs)) {
     const error = issues.find(item => item.field === key)
-    const help = {missing:'Enter a value or leave this unknown.', negative_deduction:'Deductions must be zero or positive.',
-      invalid_amount:'Use a rupee amount such as 1,234.50.'}
+    const help = {
+      missing: 'Enter an amount, or leave blank if unreadable.',
+      negative_deduction: 'Enter zero or a positive amount. Deductions are subtracted automatically.',
+      invalid_amount: 'Use a valid INR amount (up to 2 decimal places, e.g. 1,234.50).'
+    }
     entry.issue.textContent = error ? help[error.code] : ''
     entry.issue.hidden = !error
     entry.input.setAttribute('aria-invalid', String(Boolean(error)))
@@ -112,7 +133,10 @@ function render() {
   byId('status').closest('.result').dataset.status = status
   byId('status').textContent = notes[status][0]
   byId('summary').textContent = notes[status][1]
-  byId('receipt').replaceChildren(comparison('Gross pay', checks.gross), comparison('Net pay', checks.net))
+  const cards = [comparison('Gross pay', checks.gross), comparison('Net pay', checks.net)]
+  if (checks.deductionTotal) cards.push(comparison('Total deductions', checks.deductionTotal))
+  else cards.push(deductionSummary(calculatedDeductions))
+  byId('receipt').replaceChildren(...cards)
 }
 
 const counter = {earnings: 0, deductions: 0}
@@ -129,6 +153,7 @@ function loadExample(name) {
   addField('deductions', 'Pension contribution', '6,518')
   addField('printed', 'Gross pay', name === 'discrepancy' ? '71,188' : '69,438')
   addField('printed', 'Net pay', name === 'discrepancy' ? '62,410' : '62,920')
+  addField('printed', 'Total deductions (optional)', '', {placeholder: 'Optional'})
   for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.case === name))
   render()
 }
